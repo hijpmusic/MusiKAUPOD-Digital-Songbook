@@ -1,5 +1,19 @@
 # MusiKaupod Digital Songbook
 
+## Version 1.0.5 — Missa Pastorella Set 1 Restored SATB
+
+### Added
+- Restored all seven Set 1 sections: Kyrie, Gloria, Alleluia, Sanctus, Memoriale, Amen, and Agnus Dei.
+- Added Soprano, Alto, Tenor, Bass, and combined SATB PDF scores for each section (35 PDFs).
+- Added separate Soprano, Alto, Tenor, Bass, and complete SATB MP3 tonal guides for each section (35 MP3s).
+- Individual voice-part recordings are presented separately in each restored song entry; the complete SATB recording remains the main tonal guide.
+- Added all 70 restored resources to the service-worker app-shell cache for offline access.
+
+### Preserved
+- Existing Set 1 Simplified entries, prayers, MusiKanam, MusiKanta, MusiKalendaryo, directory, lineups, search, themes, and other existing content.
+
+---
+
 ## Version 18 — General Lineups Integration and Guided Lineup Creator
 
 ### Added

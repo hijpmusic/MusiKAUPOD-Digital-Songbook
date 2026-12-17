@@ -1,0 +1,18 @@
+MusiKaupod v1.0.5 — Incremental GitHub Pages Update
+
+This is an OVERLAY update for the existing MusiKaupod v1.0.4 repository.
+It is not a complete replacement project.
+
+1. Back up or commit the current GitHub repository before applying this update.
+2. Extract this ZIP at the root of the existing MusiKaupod repository.
+3. Allow the included index.html, songs.js, sw.js, version.json, and README.md to replace the existing files.
+4. Keep all existing folders and files. Do not delete any old assets.
+5. Confirm the two new folders are present:
+   - audio/pastorella-restored/
+   - scores/pastorella-restored/
+6. Commit and push the merged repository to the same GitHub Pages branch/workflow.
+7. After deployment, open the PWA online and accept the v1.0.5 update prompt. If it does not appear, close the installed PWA, open the site in a browser, and refresh after the service worker installs.
+
+This update adds 35 PDF scores and 35 MP3 recordings for the seven restored Set 1 sections. It does not contain the pre-existing app assets, which must remain in the repository.
+
+Do not upload this overlay as a replacement for the whole repository. Merge it into the current v1.0.4 repository.

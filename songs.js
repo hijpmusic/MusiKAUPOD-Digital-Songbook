@@ -2066,7 +2066,21 @@ window.CHOIR_SONGS = [
     "lyrics": "Kyrie Eleison\nKyrie Eleison\nKyrie Eleison\nChriste Eleison\nChriste Eleison\nChriste Eleison\nKyrie Eleison\nKyrie Eleison\nKyrie Eleison",
     "language": "Minasbate",
     "subcategory": "Set 1 · Restored",
-    "hasLyrics": true
+    "hasLyrics": true,
+    "scores": {
+      "Alto": "scores/pastorella-restored/kyrie-alto.pdf",
+      "Bass": "scores/pastorella-restored/kyrie-bass.pdf",
+      "Soprano": "scores/pastorella-restored/kyrie-soprano.pdf",
+      "Tenor": "scores/pastorella-restored/kyrie-tenor.pdf",
+      "Full Score": "scores/pastorella-restored/kyrie-full-score.pdf"
+    },
+    "audio": "audio/pastorella-restored/kyrie-satb.mp3",
+    "voiceGuides": {
+      "Soprano": "audio/pastorella-restored/kyrie-soprano.mp3",
+      "Alto": "audio/pastorella-restored/kyrie-alto.mp3",
+      "Tenor": "audio/pastorella-restored/kyrie-tenor.mp3",
+      "Bass": "audio/pastorella-restored/kyrie-bass.mp3"
+    }
   },
   {
     "id": "mp-set1-restored-gloria",
@@ -2077,7 +2091,21 @@ window.CHOIR_SONGS = [
     "lyrics": "Glória in excélsis Deo\net in terra pax homínibus\nbonae voluntátis.\nbonae voluntátis.\n\nLaudámus te,\nbenedícimus te,\nadorámus te,\nglorificámus te,\n\ngratias, gratias ágimus tibi, ágimus tibi \npropter magnam glóriam, glóriam tuam,\nDómine Deus, Rex cæléstis,\nDeus Pater omnípotens.\n\nDómine, Dómine Fili Unigénite, \nIesu, Iesu Christe,\nDómine Deus, Agnus Dei, Fílius Patris,\n\nqui tollis peccáta mundi, miserére nobis;\nqui tollis peccáta, peccáta mundi, \nsúscipe, súscipe deprecatiónem nostram.\nQui sedes ad déxteram, déxteram Patris, miserére nobis.\n\nQuóniam tu solus Sanctus, tu solus Dóminus, tu solus Altíssimus,\nIesu Christe, cum Sancto, cum Sancto Spíritu:\nin glória Dei Patris. Amen",
     "language": "Minasbate",
     "subcategory": "Set 1 · Restored",
-    "hasLyrics": true
+    "hasLyrics": true,
+    "scores": {
+      "Alto": "scores/pastorella-restored/gloria-alto.pdf",
+      "Bass": "scores/pastorella-restored/gloria-bass.pdf",
+      "Soprano": "scores/pastorella-restored/gloria-soprano.pdf",
+      "Tenor": "scores/pastorella-restored/gloria-tenor.pdf",
+      "Full Score": "scores/pastorella-restored/gloria-full-score.pdf"
+    },
+    "audio": "audio/pastorella-restored/gloria-satb.mp3",
+    "voiceGuides": {
+      "Soprano": "audio/pastorella-restored/gloria-soprano.mp3",
+      "Alto": "audio/pastorella-restored/gloria-alto.mp3",
+      "Tenor": "audio/pastorella-restored/gloria-tenor.mp3",
+      "Bass": "audio/pastorella-restored/gloria-bass.mp3"
+    }
   },
   {
     "id": "mp-set1-restored-alleluia",
@@ -2088,7 +2116,21 @@ window.CHOIR_SONGS = [
     "lyrics": "Alleluia, Alleluia, Alleluia, Alleluia, Alleluia, Alleluia\n\nAdventum expectamus Iesu Domine\nLaudamus Te, in saecula fine\n\nAlleluia, Alleluia, Alleluia, Alleluia, Alleluia, Alleluia",
     "language": "Minasbate",
     "subcategory": "Set 1 · Restored",
-    "hasLyrics": true
+    "hasLyrics": true,
+    "scores": {
+      "Alto": "scores/pastorella-restored/alleluia-alto.pdf",
+      "Bass": "scores/pastorella-restored/alleluia-bass.pdf",
+      "Soprano": "scores/pastorella-restored/alleluia-soprano.pdf",
+      "Tenor": "scores/pastorella-restored/alleluia-tenor.pdf",
+      "Full Score": "scores/pastorella-restored/alleluia-full-score.pdf"
+    },
+    "audio": "audio/pastorella-restored/alleluia-satb.mp3",
+    "voiceGuides": {
+      "Soprano": "audio/pastorella-restored/alleluia-soprano.mp3",
+      "Alto": "audio/pastorella-restored/alleluia-alto.mp3",
+      "Tenor": "audio/pastorella-restored/alleluia-tenor.mp3",
+      "Bass": "audio/pastorella-restored/alleluia-bass.mp3"
+    }
   },
   {
     "id": "mp-set1-restored-sanctus",
@@ -2099,7 +2141,21 @@ window.CHOIR_SONGS = [
     "lyrics": "Sanctus, Sanctus, Sanctus, \nDominus Deus Sabaoth. \nPleni sunt caeli et terra gloria Tua\n\nHosanna, Hosanna, Hosanna in excelsis\n\nBenedictus qui venit \nin nomine Domini,\nin nomine Domini.\n\nHosanna, Hosanna, Hosanna in excelsis",
     "language": "Minasbate",
     "subcategory": "Set 1 · Restored",
-    "hasLyrics": true
+    "hasLyrics": true,
+    "scores": {
+      "Alto": "scores/pastorella-restored/sanctus-alto.pdf",
+      "Bass": "scores/pastorella-restored/sanctus-bass.pdf",
+      "Soprano": "scores/pastorella-restored/sanctus-soprano.pdf",
+      "Tenor": "scores/pastorella-restored/sanctus-tenor.pdf",
+      "Full Score": "scores/pastorella-restored/sanctus-full-score.pdf"
+    },
+    "audio": "audio/pastorella-restored/sanctus-satb.mp3",
+    "voiceGuides": {
+      "Soprano": "audio/pastorella-restored/sanctus-soprano.mp3",
+      "Alto": "audio/pastorella-restored/sanctus-alto.mp3",
+      "Tenor": "audio/pastorella-restored/sanctus-tenor.mp3",
+      "Bass": "audio/pastorella-restored/sanctus-bass.mp3"
+    }
   },
   {
     "id": "mp-set1-restored-memoriale",
@@ -2110,7 +2166,21 @@ window.CHOIR_SONGS = [
     "lyrics": "Salvator mundi, salva nos\nQui per crucem Tuam et resurrectionem\nLiberasti nos, liberasti nos\nLiberasti nos",
     "language": "Minasbate",
     "subcategory": "Set 1 · Restored",
-    "hasLyrics": true
+    "hasLyrics": true,
+    "scores": {
+      "Alto": "scores/pastorella-restored/memoriale-alto.pdf",
+      "Bass": "scores/pastorella-restored/memoriale-bass.pdf",
+      "Soprano": "scores/pastorella-restored/memoriale-soprano.pdf",
+      "Tenor": "scores/pastorella-restored/memoriale-tenor.pdf",
+      "Full Score": "scores/pastorella-restored/memoriale-full-score.pdf"
+    },
+    "audio": "audio/pastorella-restored/memoriale-satb.mp3",
+    "voiceGuides": {
+      "Soprano": "audio/pastorella-restored/memoriale-soprano.mp3",
+      "Alto": "audio/pastorella-restored/memoriale-alto.mp3",
+      "Tenor": "audio/pastorella-restored/memoriale-tenor.mp3",
+      "Bass": "audio/pastorella-restored/memoriale-bass.mp3"
+    }
   },
   {
     "id": "mp-set1-restored-amen",
@@ -2121,7 +2191,21 @@ window.CHOIR_SONGS = [
     "lyrics": "Amen, Amen, Amen, Amen",
     "language": "Minasbate",
     "subcategory": "Set 1 · Restored",
-    "hasLyrics": true
+    "hasLyrics": true,
+    "scores": {
+      "Alto": "scores/pastorella-restored/amen-alto.pdf",
+      "Bass": "scores/pastorella-restored/amen-bass.pdf",
+      "Soprano": "scores/pastorella-restored/amen-soprano.pdf",
+      "Tenor": "scores/pastorella-restored/amen-tenor.pdf",
+      "Full Score": "scores/pastorella-restored/amen-full-score.pdf"
+    },
+    "audio": "audio/pastorella-restored/amen-satb.mp3",
+    "voiceGuides": {
+      "Soprano": "audio/pastorella-restored/amen-soprano.mp3",
+      "Alto": "audio/pastorella-restored/amen-alto.mp3",
+      "Tenor": "audio/pastorella-restored/amen-tenor.mp3",
+      "Bass": "audio/pastorella-restored/amen-bass.mp3"
+    }
   },
   {
     "id": "mp-set1-restored-agnus-dei",
@@ -2132,7 +2216,21 @@ window.CHOIR_SONGS = [
     "lyrics": "Agnus Dei, qui tollis peccáta mundi: miserére nobis\nAgnus Dei, qui tollis peccáta mundi: miserére nobis\nAgnus Dei, qui tollis peccáta mundi: dona nobis pacem\ndona nobis pacem, dona nobis pacem\ndona nobis pacem",
     "language": "Minasbate",
     "subcategory": "Set 1 · Restored",
-    "hasLyrics": true
+    "hasLyrics": true,
+    "scores": {
+      "Alto": "scores/pastorella-restored/agnus-dei-alto.pdf",
+      "Bass": "scores/pastorella-restored/agnus-dei-bass.pdf",
+      "Soprano": "scores/pastorella-restored/agnus-dei-soprano.pdf",
+      "Tenor": "scores/pastorella-restored/agnus-dei-tenor.pdf",
+      "Full Score": "scores/pastorella-restored/agnus-dei-full-score.pdf"
+    },
+    "audio": "audio/pastorella-restored/agnus-dei-satb.mp3",
+    "voiceGuides": {
+      "Soprano": "audio/pastorella-restored/agnus-dei-soprano.mp3",
+      "Alto": "audio/pastorella-restored/agnus-dei-alto.mp3",
+      "Tenor": "audio/pastorella-restored/agnus-dei-tenor.mp3",
+      "Bass": "audio/pastorella-restored/agnus-dei-bass.mp3"
+    }
   },
   {
     "id": "immaculate-mother",
