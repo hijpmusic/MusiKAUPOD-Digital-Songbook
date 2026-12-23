@@ -1,11 +1,12 @@
 {
  "name": "MusiKaupod Digital Songbook",
- "version": "2.6.0",
+ "version": "2.7.0",
  "channel": "Stable",
  "release": "Mika\u2019s new skills",
  "list": [
+  "Warm Up with Mika: five levels, with solfeggio, lip trills and singer\u2019s trills.",
+  "Admins can edit or remove General Lineups.",
   "Dress Mika in any of our pauldron colors.",
-  "Two Masses on December 24, and black for requiems, All Souls\u2019 Day and Good Friday from Ya Murio.",
-  "Admins can edit the music ministry directory, with choir members."
+  "Two Masses on December 24, and our black pauldron days."
  ]
 }
