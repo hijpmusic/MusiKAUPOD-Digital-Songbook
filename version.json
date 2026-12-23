@@ -1,12 +1,12 @@
 {
  "name": "MusiKaupod Digital Songbook",
- "version": "2.8.0",
+ "version": "2.9.0",
  "channel": "Stable",
  "release": "Mika\u2019s new skills",
  "list": [
+  "Mika has a voice, and the app has sounds. Turn them off in Settings anytime.",
+  "A mini player under every music sheet that has a tonal guide.",
   "Order of Mass in English, Latin and Tagalog.",
-  "Lineups for Holy Mass or a Celebration of the Word.",
-  "Calendar checked against the Philippine calendar. Blue for Misa de Gallo, gold for our great feasts.",
-  "Admins can edit General Lineups right from the list."
+  "Lineups for Holy Mass or a Celebration of the Word."
  ]
 }
