@@ -753,7 +753,7 @@ Object.assign(A,{oLang(k){const top0=[...document.querySelectorAll('.osec')].fin
 /* ---------- Sounds: small taps, an opening chime and Mika's voice ---------- */
 const sndOn=()=>S.set.snd!==false,voxOn=()=>S.set.vox!==false;let fxc,voxAt=0,fxLog=[];
 /* silent in Mass Mode, on a silenced phone, and while a guide or a warm-up is playing */
-const hushed=()=>!!($('.mm')||(typeof W!=='undefined'&&W&&W.mode)||!au.paused||document.hidden||solemn()||(N&&N.quietPhone&&N.quietPhone()));
+const hushed=()=>!!($('.mm')||(typeof W!=='undefined'&&W&&W.mode)||(!au.paused&&au.duration>1)||document.hidden||solemn()||(N&&N.quietPhone&&N.quietPhone()));
 const solemn=()=>{const o=TODAY();return o.split===1||/Ash Wednesday|Faithful Departed/.test(o.title)};
 const fxCtx=()=>{try{fxc=fxc||new(window.AudioContext||window.webkitAudioContext)()}catch(_){}return fxc};
 const fxGo=async()=>{const c=fxCtx();if(!c)return null;if(c.state!=='running')await Promise.race([c.resume().catch(()=>{}),wait(250)]);return c.state==='running'?c:null};
