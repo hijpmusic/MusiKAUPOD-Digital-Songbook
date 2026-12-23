@@ -37,7 +37,7 @@ function ordo(d){
     else{week=((e+42)/7|0)+1;title=dow?`${WD[dow]} of the ${ord(week)} Week of Lent`:`${ord(week)} Sunday of Lent`;if(!dow&&week===4)color='rose'}
     if(e===-7){title='Palm Sunday of the Passion of the Lord';color='red'} if(e>-7&&e<-3)title=`${WD[dow]} of Holy Week`;
     if(e===-3){title='Holy Thursday, Mass of the Lord’s Supper';color='white';rank='Sacred Triduum'}
-    if(e===-2){title='Good Friday of the Passion of the Lord';color='violet/black';rank='Fasting and abstinence';note='Parish practice: violet before 3:00 PM, black from 3:00 PM. The Roman Missal color is red.'}
+    if(e===-2){title='Good Friday of the Passion of the Lord';color='violet/black';rank='Fasting and abstinence';note='Violet for the Siete Palabras. Black from Ya Murio, after the seventh word, through the Good Friday liturgy.'}
     if(e===-1){title='Holy Saturday, Easter Vigil';color='white';rank='Sacred Triduum'}}
   else if(e>=0&&e<=49){season='Easter';color='white';week=(e/7|0)+1;
     title=dow?(e<7?`${WD[dow]} in the Octave of Easter`:`${WD[dow]} of the ${ord(week)} Week of Easter`):`${ord(week)} Sunday of Easter`; if(e<8)rank='Solemnity';
@@ -76,7 +76,10 @@ function ordo(d){
   let gloria=high||(!dow&&!['Advent','Lent'].includes(season))||e===-3||e===-1; if(rank==='Fasting and abstinence'||e===-7)gloria=false;
   if(md>='12-16'&&md<='12-24')gloria=null; if(md==='11-02')gloria=false; if(md>='12-26')gloria=true;
   const alleluia=!(e>=-46&&e<-1);
-  return{date:d,key:k,title,rank,season,color,colorLabel:color==='violet/black'?'Violet, then black':COLORS[color],note,gloria,alleluia};
+  if(md==='11-02'){color='black';note='The choir wears black pauldrons at every Mass today.'}
+  /* December 24: the last Misa de Gallo in the morning, the Christmas Mass at midnight */
+  const masses=md==='12-24'?[{mass:'am',title:'Misa de Gallo, Ninth Day',note:'Morning Mass, the last of the Simbang Gabi.'+(dow?'':' '+title+'.')},{mass:'mid',title:'Christmas Mass at Midnight',rank:'Solemnity',season:'Christmas',color:'white',colorLabel:'White',gloria:true,note:'The Nativity of the Lord.'}]:null;
+  return{masses,date:d,key:k,title,rank,season,color,colorLabel:color==='violet/black'?'Violet, then black':COLORS[color],note,gloria,alleluia};
 }
 window.Ordo={ordo,key,add,diff,today(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);return D(...p)},parse(s){const p=s.split('-').map(Number);return D(...p)}};
 })();
@@ -89,19 +92,35 @@ const faces={
  sing:{eye:'closed',mouth:'M-6-3Q0-7 6-3Q8 11 0 12Q-8 11-6-3Z'},
  think:{eye:'up',mouth:'M-5 3Q0 0 6 3'},
  joy:{eye:'closed',mouth:'M-11-2Q0-5 11-2Q9 13 0 13Q-9 13-11-2Z'},
- oops:{eye:'open',mouth:'M-5 5Q0 0 5 5'}};
-function eye(x,k,f){ if(k==='closed')return `<path d="M${x-13} 158q13-13 26 0" fill="none" stroke="${INK}" stroke-width="4.500" stroke-linecap="round"/>`;
+ oops:{eye:'open',mouth:'M-5 5Q0 0 5 5'},
+ wink:{eye:'wink',mouth:'M-10-1Q0 10 10-1Q0 4-10-1Z'},
+ wow:{eye:'open',mouth:'M-5 0Q0-6 5 0Q6 11 0 12Q-6 11-5 0Z'},
+ dizzy:{eye:'spiral',mouth:'M-9 3q3-5 6 0t6 0t6 0'}};
+function eye(x,k,f){ if(k==='wink')k=f?'closed':'open';if(k==='spiral')return `<path class="mk-spi" d="M${x} 156q4-3 5 2q-1 7-8 5q-8-4-4-13q7-8 16-1q7 10-1 19q-11 8-21-1" fill="none" stroke="${INK}" stroke-width="3.500" stroke-linecap="round"/>`;if(k==='closed')return `<path d="M${x-13} 158q13-13 26 0" fill="none" stroke="${INK}" stroke-width="4.500" stroke-linecap="round"/>`;
  const dy=k==='up'?-4:0;return `<g class="mk-eye"><ellipse cx="${x}" cy="156" rx="13" ry="16.500" fill="#fff"/><g transform="translate(${k==='up'?4:0} ${dy})"><ellipse cx="${x}" cy="157" rx="11" ry="14.500" fill="#5a3420"/><path d="M${x-9.500} 162a11 14.500 0 0 0 19 0q-9.500-8-19 0z" fill="#b8793f"/><ellipse cx="${x}" cy="156" rx="5" ry="7" fill="#2a1510"/><ellipse cx="${x-4}" cy="150" rx="4.200" ry="5" fill="#fff"/><circle cx="${x+4.500}" cy="163" r="2.300" fill="#fff"/></g><path d="M${x-14} 150q14-17 28 0" fill="none" stroke="${INK}" stroke-width="4.500" stroke-linecap="round"/><path d="${f?`M${x+13} 149l6-4`:`M${x-13} 149l-6-4`}" stroke="${INK}" stroke-width="3.500" stroke-linecap="round"/></g>`}
-/* pose: wave | sing | point | rest */
-function mika(o){o=o||{};const f=faces[o.face||'happy'],p=o.pose||'wave',c=o.color||'var(--robe)',c2=o.shade||'var(--robe2)',band=o.band||'var(--band)';
+/* small seasonal things worn in place of the hair ribbon */
+const OUT=`stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const LOOK={
+ star:`<path d="M0-24L7-8L24-6L11 5L15 22L0 13L-15 22L-11 5L-24-6L-7-8Z" fill="#f4c542" ${OUT}/><path d="M-3-12L-9-3" stroke="#fff3c4" stroke-width="4" stroke-linecap="round"/>`,
+ candle:`<path d="M-22 12q22 12 44 0q2 9-6 12q-16 5-32 0q-8-3-6-12z" fill="#3f7d4e" ${OUT}/><path d="M-6 14V-8H6V14z" fill="#8a5cc0" ${OUT}/><path class="mk-flame" d="M0-27q9 10 0 17q-9-7 0-17z" fill="#ffb52e" ${OUT}/>`,
+ palm:`<path d="M-22 22Q-4 6 20-24" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M-22 22Q-4 6 20-24" fill="none" stroke="#4f9a55" stroke-width="4" stroke-linecap="round"/><path d="M14-18q16-2 20 8q-14 4-24-3zM6-8q16 0 19 11q-14 3-23-6zM-3 2q14 1 16 12q-12 2-20-7zM12-19q-6-13-18-12q0 13 12 18zM3-8q-7-12-18-10q1 12 12 16zM-6 3q-7-10-16-7q2 10 11 13z" fill="#6fbf6b" ${OUT}/>`,
+ lily:`<path d="M0 4Q-20-6-20-24Q-7-22 0-8Q7-22 20-24Q20-6 0 4Z" fill="#fffdf8" ${OUT}/><path d="M0 4Q-26 4-28 20Q-10 22 0 6Q10 22 28 20Q26 4 0 4Z" fill="#fffdf8" ${OUT}/><circle cy="3" r="6" fill="#f4c542" ${OUT}/>`,
+ flame:`<path class="mk-flame" d="M0-30Q20-10 16 8Q12 22 0 22Q-12 22-16 8Q-16-4-6-10Q-6-2 0 0Q6-12 0-30Z" fill="#f0592a" ${OUT}/><path d="M0 0Q9 8 6 15Q3 19 0 19Q-5 19-6 14Q-6 8 0 0Z" fill="#ffc83d"/>`,
+ crown:`<path d="M-24 14L-28-12L-13 0L0-22L13 0L28-12L24 14Z" fill="#f4c542" ${OUT}/><path d="M-23 8Q0 15 23 8" fill="none" stroke="#b0202d" stroke-width="5"/><circle cy="-22" r="4" fill="#b0202d" ${OUT}/>`,
+ note:`<path d="M-8 14V-20L18-25V9" fill="none" stroke="#e6bd5c" stroke-width="7" stroke-linejoin="round"/><ellipse cx="-15" cy="15" rx="10" ry="8" fill="#e6bd5c" ${OUT}/><ellipse cx="11" cy="10" rx="10" ry="8" fill="#e6bd5c" ${OUT}/>`,
+ rose:`<path d="M-24 8Q-14-2-8 8Q-16 18-24 8ZM24 8Q14-2 8 8Q16 18 24 8Z" fill="#4f9a55" ${OUT}/><circle r="17" fill="#f08fb0" ${OUT}/><path d="M-6-3q6-9 11 0q2 8-6 8q-10-1-9-11q6-9 15-3" fill="none" stroke="#a63f64" stroke-width="3" stroke-linecap="round"/>`,
+ light:`<path d="M-7 22V-4H7V22z" fill="#fffdf8" ${OUT}/><path class="mk-flame" d="M0-26q10 11 0 19q-10-8 0-19z" fill="#ffb52e" ${OUT}/><path d="M-13 22H13" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`,
+ party:`<path d="M-20 18L2-30L22 14Q0 24-20 18Z" fill="#5fa8d3" ${OUT}/><path d="M-12 3L13-4M-16 12L18 5" stroke="#fff3c4" stroke-width="5"/><circle cx="2" cy="-31" r="7" fill="#f08fb0" ${OUT}/>`};
+/* pose: wave | sing | point | rest | conduct */
+function mika(o){o=o||{};const look=o.look!==undefined?o.look:window.MikaLook,LK=LOOK[look]||'';const f=faces[o.face||'happy'],p=o.pose||'wave',c=o.color||'var(--robe)',c2=o.shade||'var(--robe2)',band=o.band||'var(--band)';
 const sleeveL=p==='sing'?'M112 226Q92 246 98 272Q108 288 132 282L150 262Q138 244 142 226Z':p==='wave'||p==='point'?'M112 226Q86 252 74 292Q92 308 118 300L136 262Z':'M112 226Q86 252 74 292Q92 308 118 300L136 262Z';
 const handL=p==='sing'?'':`<ellipse cx="95" cy="303" rx="10" ry="11" fill="${SK}" stroke="${INK}" stroke-width="3"/>`;
-const armR=p==='wave'?`<g class="mk-wave"><ellipse cx="243" cy="163" rx="11.500" ry="12" fill="${SK}" stroke="${INK}" stroke-width="3"/><path d="M236 154l-3-9M243 151v-10M250 154l4-8" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M236 154l-3-9M243 151v-10M250 154l4-8" stroke="${SK}" stroke-width="5" stroke-linecap="round"/><path d="M188 226Q214 214 226 172Q246 164 262 182Q258 232 206 262Z" fill="#fff" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/><path d="M228 176q16-4 30 9" fill="none" stroke="#d9d3dd" stroke-width="3"/><path d="M200 248q34-20 44-52" fill="none" stroke="#e4dfe8" stroke-width="4" stroke-linecap="round"/></g>`
+const armR=p==='conduct'?`<g class="mk-cond"><path d="M246 170L286 116" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M246 170L286 116" stroke="#fff3d6" stroke-width="3.500" stroke-linecap="round"/><ellipse cx="244" cy="172" rx="12" ry="12" fill="${SK}" stroke="${INK}" stroke-width="3"/><path d="M188 226Q214 218 228 180Q248 172 262 190Q256 236 206 262Z" fill="#fff" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/><path d="M200 248q34-20 44-48" fill="none" stroke="#e4dfe8" stroke-width="4" stroke-linecap="round"/></g>`:p==='wave'?`<g class="mk-wave"><ellipse cx="243" cy="163" rx="11.500" ry="12" fill="${SK}" stroke="${INK}" stroke-width="3"/><path d="M236 154l-3-9M243 151v-10M250 154l4-8" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M236 154l-3-9M243 151v-10M250 154l4-8" stroke="${SK}" stroke-width="5" stroke-linecap="round"/><path d="M188 226Q214 214 226 172Q246 164 262 182Q258 232 206 262Z" fill="#fff" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/><path d="M228 176q16-4 30 9" fill="none" stroke="#d9d3dd" stroke-width="3"/><path d="M200 248q34-20 44-52" fill="none" stroke="#e4dfe8" stroke-width="4" stroke-linecap="round"/></g>`
  :p==='point'?`<g><path d="M262 224l18-5" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><ellipse cx="256" cy="226" rx="12" ry="11" fill="${SK}" stroke="${INK}" stroke-width="3"/><path d="M262 224l17-5" stroke="${SK}" stroke-width="7" stroke-linecap="round"/><path d="M188 224Q222 214 246 208Q258 224 250 246Q222 262 196 266Z" fill="#fff" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/><path d="M204 252q24-4 42-14" fill="none" stroke="#e4dfe8" stroke-width="4" stroke-linecap="round"/></g>`
  :p==='sing'?`<g><path d="M108 262L148 270V306L108 297Z" fill="${c}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M192 262L152 270V306L192 297Z" fill="${c2}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M150 269v38" stroke="${INK}" stroke-width="3"/><path d="M125 275v14M119 282h12" stroke="${band}" stroke-width="4"/><ellipse cx="106" cy="284" rx="8" ry="10" fill="${SK}" stroke="${INK}" stroke-width="3"/><ellipse cx="194" cy="284" rx="8" ry="10" fill="${SK}" stroke="${INK}" stroke-width="3"/></g>`
  :`<ellipse cx="205" cy="303" rx="10" ry="11" fill="${SK}" stroke="${INK}" stroke-width="3"/><path d="M188 226Q214 252 226 292Q208 308 182 300L164 262Z" fill="#fff" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/>`;
 const wing=`<path d="M0 0C-14-34-50-52-72-38C-84-30-78-18-68-14C-82-10-82 6-68 8C-76 16-68 28-54 24C-34 24-12 16 0 0Z" fill="#fffdf8" stroke="#cbb58a" stroke-width="3" stroke-linejoin="round"/><path d="M-64-14Q-44-16-28-6M-64 8Q-44 6-26 4" fill="none" stroke="#e2d3b2" stroke-width="3" stroke-linecap="round"/>`;
-return `<svg class="mika ${o.cls||''}" viewBox="${o.crop?'52 14 196 196':'0 0 300 390'}" ${o.crop?'aria-hidden="true"':'role="img" aria-label="Mika"'}><g class="mk-body">
+return `<svg class="mika ${o.cls||''}" viewBox="${o.crop==='half'?'46 10 250 250':o.crop?'52 14 196 196':'0 0 300 390'}" ${o.crop?'aria-hidden="true"':'role="img" aria-label="Mika"'}><g class="mk-body">
  <g transform="translate(116 246)"><g class="mk-wl">${wing}</g></g><g transform="translate(184 246) scale(-1 1)"><g class="mk-wl">${wing}</g></g>
  <path d="M84 120Q60 170 76 232Q84 246 98 236L112 200ZM216 120Q240 170 224 232Q216 246 202 236L188 200Z" fill="${HA}" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/>
  <path d="M80 190q2 24 12 38M220 190q-2 24-12 38" fill="none" stroke="${HA2}" stroke-width="4" stroke-linecap="round"/>
@@ -125,7 +144,7 @@ return `<svg class="mika ${o.cls||''}" viewBox="${o.crop?'52 14 196 196':'0 0 30
  <path d="M150 42C96 42 72 84 74 136C74 156 78 166 84 172C84 150 90 132 100 122C118 122 136 112 146 96C144 108 140 114 134 120C160 120 180 110 188 96C194 116 210 124 214 146C216 156 216 164 216 172C224 164 226 150 226 136C228 84 204 42 150 42Z" fill="${HA}" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/>
  <path d="M96 92Q112 62 146 58M178 62Q200 72 208 98" fill="none" stroke="${HA3}" stroke-width="6" stroke-linecap="round" opacity=".75"/><path d="M106 102q8-14 22-22" fill="none" stroke="${HA2}" stroke-width="4" stroke-linecap="round"/>
  <path class="mk-ahoge" d="M150 44Q148 24 166 20Q160 30 164 40" fill="${HA}" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/>
- <g transform="translate(206 78) rotate(18)"><path d="M0 0C-10-18-30-16-28 0C-30 16-10 18 0 0C10-18 30-16 28 0C30 16 10 18 0 0Z" fill="${c}" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/><circle r="7" fill="#e6bd5c" stroke="${INK}" stroke-width="3"/><path d="M-20-5l8 3M20-5l-8 3" stroke="${c2}" stroke-width="3" stroke-linecap="round"/></g></g>
+ ${LK?`<g class="mk-look" transform="translate(${look==='party'?'178 44) rotate(16':'206 76) rotate(12'}) scale(${look==='party'?1.35:1.1})">${LK}</g>`:`<g transform="translate(206 78) rotate(18)"><path d="M0 0C-10-18-30-16-28 0C-30 16-10 18 0 0C10-18 30-16 28 0C30 16 10 18 0 0Z" fill="${c}" stroke="${INK}" stroke-width="3.500" stroke-linejoin="round"/><circle r="7" fill="#e6bd5c" stroke="${INK}" stroke-width="3"/><path d="M-20-5l8 3M20-5l-8 3" stroke="${c2}" stroke-width="3" stroke-linecap="round"/></g>`}</g>
 </g></svg>`}
 window.Mika=mika;
 })();

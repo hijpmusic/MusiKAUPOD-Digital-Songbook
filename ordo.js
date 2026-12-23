@@ -30,7 +30,7 @@ function ordo(d){
     else{week=((e+42)/7|0)+1;title=dow?`${WD[dow]} of the ${ord(week)} Week of Lent`:`${ord(week)} Sunday of Lent`;if(!dow&&week===4)color='rose'}
     if(e===-7){title='Palm Sunday of the Passion of the Lord';color='red'} if(e>-7&&e<-3)title=`${WD[dow]} of Holy Week`;
     if(e===-3){title='Holy Thursday, Mass of the Lord’s Supper';color='white';rank='Sacred Triduum'}
-    if(e===-2){title='Good Friday of the Passion of the Lord';color='violet/black';rank='Fasting and abstinence';note='Parish practice: violet before 3:00 PM, black from 3:00 PM. The Roman Missal color is red.'}
+    if(e===-2){title='Good Friday of the Passion of the Lord';color='violet/black';rank='Fasting and abstinence';note='Violet for the Siete Palabras. Black from Ya Murio, after the seventh word, through the Good Friday liturgy.'}
     if(e===-1){title='Holy Saturday, Easter Vigil';color='white';rank='Sacred Triduum'}}
   else if(e>=0&&e<=49){season='Easter';color='white';week=(e/7|0)+1;
     title=dow?(e<7?`${WD[dow]} in the Octave of Easter`:`${WD[dow]} of the ${ord(week)} Week of Easter`):`${ord(week)} Sunday of Easter`; if(e<8)rank='Solemnity';
@@ -69,7 +69,10 @@ function ordo(d){
   let gloria=high||(!dow&&!['Advent','Lent'].includes(season))||e===-3||e===-1; if(rank==='Fasting and abstinence'||e===-7)gloria=false;
   if(md>='12-16'&&md<='12-24')gloria=null; if(md==='11-02')gloria=false; if(md>='12-26')gloria=true;
   const alleluia=!(e>=-46&&e<-1);
-  return{date:d,key:k,title,rank,season,color,colorLabel:color==='violet/black'?'Violet, then black':COLORS[color],note,gloria,alleluia};
+  if(md==='11-02'){color='black';note='The choir wears black pauldrons at every Mass today.'}
+  /* December 24: the last Misa de Gallo in the morning, the Christmas Mass at midnight */
+  const masses=md==='12-24'?[{mass:'am',title:'Misa de Gallo, Ninth Day',note:'Morning Mass, the last of the Simbang Gabi.'+(dow?'':' '+title+'.')},{mass:'mid',title:'Christmas Mass at Midnight',rank:'Solemnity',season:'Christmas',color:'white',colorLabel:'White',gloria:true,note:'The Nativity of the Lord.'}]:null;
+  return{masses,date:d,key:k,title,rank,season,color,colorLabel:color==='violet/black'?'Violet, then black':COLORS[color],note,gloria,alleluia};
 }
 window.Ordo={ordo,key,add,diff,today(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);return D(...p)},parse(s){const p=s.split('-').map(Number);return D(...p)}};
 })();

@@ -1,6 +1,11 @@
 {
  "name": "MusiKaupod Digital Songbook",
- "version": "2.4.2",
+ "version": "2.6.0",
  "channel": "Stable",
- "release": "New design with Mika"
+ "release": "Mika\u2019s new skills",
+ "list": [
+  "Dress Mika in any of our pauldron colors.",
+  "Two Masses on December 24, and black for requiems, All Souls\u2019 Day and Good Friday from Ya Murio.",
+  "Admins can edit the music ministry directory, with choir members."
+ ]
 }
