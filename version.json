@@ -1,12 +1,12 @@
 {
  "name": "MusiKaupod Digital Songbook",
- "version": "2.9.0",
+ "version": "3.0.0",
  "channel": "Stable",
  "release": "Mika\u2019s new skills",
  "list": [
-  "Mika has a voice, and the app has sounds. Turn them off in Settings anytime.",
-  "A mini player under every music sheet that has a tonal guide.",
-  "Order of Mass in English, Latin and Tagalog.",
-  "Lineups for Holy Mass or a Celebration of the Word."
+  "Mika speaks her lines: the tutorial, trivia, warm-ups and quizzes.",
+  "She greets you every time you open the app.",
+  "Soft music in the menus. Turn it off in Settings anytime.",
+  "Admins can choose the pauldron color of a lineup."
  ]
 }
