@@ -1,12 +1,12 @@
 {
  "name": "MusiKaupod Digital Songbook",
- "version": "2.7.0",
+ "version": "2.8.0",
  "channel": "Stable",
  "release": "Mika\u2019s new skills",
  "list": [
-  "Warm Up with Mika: five levels, with solfeggio, lip trills and singer\u2019s trills.",
-  "Admins can edit or remove General Lineups.",
-  "Dress Mika in any of our pauldron colors.",
-  "Two Masses on December 24, and our black pauldron days."
+  "Order of Mass in English, Latin and Tagalog.",
+  "Lineups for Holy Mass or a Celebration of the Word.",
+  "Calendar checked against the Philippine calendar. Blue for Misa de Gallo, gold for our great feasts.",
+  "Admins can edit General Lineups right from the list."
  ]
 }
