@@ -1,203 +1,31 @@
-const CACHE_NAME = "musikaupod-pwa-v1-0-5-pastorella-restored-satb";
-const APP_SHELL = [
-  "./",
-  "./index.html",
-  "./songs.js",
-  "./prayers.js",
-  "./chords-pdf-reference/page-01.png",
-  "./chords-pdf-reference/page-02.png",
-  "./chords-pdf-reference/page-03.png",
-  "./chords-pdf-reference/page-04.png",
-  "./chords-pdf-reference/page-05.png",
-  "./chords-pdf-reference/page-06.png",
-  "./chords-pdf-reference/page-07.png",
-  "./chords-pdf-reference/page-08.png",
-  "./chords-pdf-reference/page-09.png",
-  "./chords-pdf-reference/page-10.png",
-  "./chords-pdf-reference/page-11.png",
-  "./chords-pdf-reference/page-12.png",
-  "./chords-pdf-reference/page-13.png",
-  "./chords-pdf-reference/page-14.png",
-  "./chords-pdf-reference/page-15.png",
-  "./psalm-chords/page-01.png",
-  "./psalm-chords/page-02.png",
-  "./psalm-chords/page-03.png",
-  "./psalm-chords/page-04.png",
-  "./psalm-chords/page-05.png",
-  "./psalm-chords/page-06.png",
-  "./audio/salmo-pagmakaluoy.mp3",
-  "./audio/salmo-pag-ayuno.mp3",
-  "./audio/salmo-paglipay.mp3",
-  "./audio/salmo-pagsamba.mp3",
-  "./audio/salmo-paglaom.mp3",
-  "./audio/salmo-pagtanom.mp3",
-  "./advent-chords/page-01.png",
-  "./advent-chords/page-02.png",
-  "./advent-chords/page-03.png",
-  "./advent-chords/page-04.png",
-  "./advent-chords/page-05.png",
-  "./advent-chords/page-06.png",
-  "./advent-chords/page-07.png",
-  "./advent-chords/page-08.png",
-  "./advent-chords/page-09.png",
-  "./advent-chords/page-10.png",
-  "./audio/panugang-kaligtasan.m4a",
-  "./audio/ibareta-sa-kalibutan.m4a",
-  "./audio/aleluya-xiii-adbiento.m4a",
-  "./audio/abrehan-kag-linisan.m4a",
-  "./audio/an-hadi-san-langit-maabot.m4a",
-  "./audio/o-salutaris-hostia-satb.mp3",
-  "./scores/combined/o-salutaris-hostia-satb.pdf",
-  "./doctrines/general-instruction-roman-missal.pdf",
-  "./doctrines/sacrosanctum-concilium.pdf",
-  "./doctrines/tra-le-sollecitudini.pdf",
-  "./doctrines/chirograph-sacred-music.pdf",
-  "./doctrines/sacred-music-vol-131-no-2.pdf",
-  "./doctrines/hijp-mmc-constitution-bylaws-code.pdf",
-  "./doctrines/musicam-sacram.pdf",
-  "./doctrines/sing-to-the-lord-usccb.pdf",
-  "./manifest.webmanifest",
-  "./version.json",
-  "./audio/kordero-vii.m4a",
-  "./audio/kyrie-i-a.m4a",
-  "./audio/kyrie-ii-a.m4a",
-  "./audio/kyrie-iv-a.m4a",
-  "./audio/magsadya-kag-magtiripon.m4a",
-  "./audio/mga-kasangkapan-lamang.m4a",
-  "./audio/pagkamoot.m4a",
-  "./audio/tanan-kita.m4a",
-  "./audio/aleluya-ix.m4a",
-  "./audio/ama-namon-iv.m4a",
-  "./audio/doxolohiya-iv.m4a",
-  "./audio/banal-iv.m4a",
-  "./audio/memoryal-iv.m4a",
-  "./audio/amen-iv.m4a",
-  "./audio/batuna-ginoo.m4a",
-  "./audio/dagos-kamo.m4a",
-  "./audio/dios-kaglalang-kag-pastor.m4a",
-  "./audio/glorya-ii.m4a",
-  "./audio/kadi-sa-amon.m4a",
-  "./assets/hijp-mmc-logo.png",
-  "./assets/icon-192.png",
-  "./assets/icon-512.png",
-  "./assets/favicon-32.png",
-  "./assets/favicon.ico",
-  "./scores/pastorella-restored/kyrie-alto.pdf",
-  "./scores/pastorella-restored/kyrie-bass.pdf",
-  "./scores/pastorella-restored/kyrie-soprano.pdf",
-  "./scores/pastorella-restored/kyrie-tenor.pdf",
-  "./scores/pastorella-restored/kyrie-full-score.pdf",
-  "./audio/pastorella-restored/kyrie-alto.mp3",
-  "./audio/pastorella-restored/kyrie-bass.mp3",
-  "./audio/pastorella-restored/kyrie-soprano.mp3",
-  "./audio/pastorella-restored/kyrie-tenor.mp3",
-  "./audio/pastorella-restored/kyrie-satb.mp3",
-  "./scores/pastorella-restored/gloria-alto.pdf",
-  "./scores/pastorella-restored/gloria-bass.pdf",
-  "./scores/pastorella-restored/gloria-soprano.pdf",
-  "./scores/pastorella-restored/gloria-tenor.pdf",
-  "./scores/pastorella-restored/gloria-full-score.pdf",
-  "./audio/pastorella-restored/gloria-alto.mp3",
-  "./audio/pastorella-restored/gloria-bass.mp3",
-  "./audio/pastorella-restored/gloria-soprano.mp3",
-  "./audio/pastorella-restored/gloria-tenor.mp3",
-  "./audio/pastorella-restored/gloria-satb.mp3",
-  "./scores/pastorella-restored/alleluia-alto.pdf",
-  "./scores/pastorella-restored/alleluia-bass.pdf",
-  "./scores/pastorella-restored/alleluia-soprano.pdf",
-  "./scores/pastorella-restored/alleluia-tenor.pdf",
-  "./scores/pastorella-restored/alleluia-full-score.pdf",
-  "./audio/pastorella-restored/alleluia-alto.mp3",
-  "./audio/pastorella-restored/alleluia-bass.mp3",
-  "./audio/pastorella-restored/alleluia-soprano.mp3",
-  "./audio/pastorella-restored/alleluia-tenor.mp3",
-  "./audio/pastorella-restored/alleluia-satb.mp3",
-  "./scores/pastorella-restored/sanctus-alto.pdf",
-  "./scores/pastorella-restored/sanctus-bass.pdf",
-  "./scores/pastorella-restored/sanctus-soprano.pdf",
-  "./scores/pastorella-restored/sanctus-tenor.pdf",
-  "./scores/pastorella-restored/sanctus-full-score.pdf",
-  "./audio/pastorella-restored/sanctus-alto.mp3",
-  "./audio/pastorella-restored/sanctus-bass.mp3",
-  "./audio/pastorella-restored/sanctus-soprano.mp3",
-  "./audio/pastorella-restored/sanctus-tenor.mp3",
-  "./audio/pastorella-restored/sanctus-satb.mp3",
-  "./scores/pastorella-restored/memoriale-alto.pdf",
-  "./scores/pastorella-restored/memoriale-bass.pdf",
-  "./scores/pastorella-restored/memoriale-soprano.pdf",
-  "./scores/pastorella-restored/memoriale-tenor.pdf",
-  "./scores/pastorella-restored/memoriale-full-score.pdf",
-  "./audio/pastorella-restored/memoriale-alto.mp3",
-  "./audio/pastorella-restored/memoriale-bass.mp3",
-  "./audio/pastorella-restored/memoriale-soprano.mp3",
-  "./audio/pastorella-restored/memoriale-tenor.mp3",
-  "./audio/pastorella-restored/memoriale-satb.mp3",
-  "./scores/pastorella-restored/amen-alto.pdf",
-  "./scores/pastorella-restored/amen-bass.pdf",
-  "./scores/pastorella-restored/amen-soprano.pdf",
-  "./scores/pastorella-restored/amen-tenor.pdf",
-  "./scores/pastorella-restored/amen-full-score.pdf",
-  "./audio/pastorella-restored/amen-alto.mp3",
-  "./audio/pastorella-restored/amen-bass.mp3",
-  "./audio/pastorella-restored/amen-soprano.mp3",
-  "./audio/pastorella-restored/amen-tenor.mp3",
-  "./audio/pastorella-restored/amen-satb.mp3",
-  "./scores/pastorella-restored/agnus-dei-alto.pdf",
-  "./scores/pastorella-restored/agnus-dei-bass.pdf",
-  "./scores/pastorella-restored/agnus-dei-soprano.pdf",
-  "./scores/pastorella-restored/agnus-dei-tenor.pdf",
-  "./scores/pastorella-restored/agnus-dei-full-score.pdf",
-  "./audio/pastorella-restored/agnus-dei-alto.mp3",
-  "./audio/pastorella-restored/agnus-dei-bass.mp3",
-  "./audio/pastorella-restored/agnus-dei-soprano.mp3",
-  "./audio/pastorella-restored/agnus-dei-tenor.mp3",
-  "./audio/pastorella-restored/agnus-dei-satb.mp3",
-  "./audio/misa-pastorella-set1-simplified-kyrie.mp3",
-  "./audio/misa-pastorella-set1-simplified-alleluia.mp3",
-  "./audio/misa-pastorella-set1-simplified-memoriale.mp3",
-  "./audio/misa-pastorella-set1-simplified-sanctus.mp3",
-  "./audio/misa-pastorella-set1-simplified-gloria.mp3",
-  "./audio/misa-pastorella-set1-simplified-amen.mp3",
-  "./audio/misa-pastorella-set1-simplified-agnus-dei.mp3",
-  "./scores/combined/misa-pastorella-set1-simplified-amen.pdf",
-  "./scores/combined/gloria-missa-la-nina-maria-full.pdf",
-  "./scores/combined/misa-pastorella-set1-simplified-gloria.pdf",
-  "./scores/combined/misa-pastorella-set1-simplified-alleluia.pdf",
-  "./scores/combined/misa-pastorella-set1-simplified-sanctus.pdf",
-  "./scores/combined/misa-pastorella-set1-simplified-agnus-dei.pdf",
-  "./scores/combined/misa-pastorella-set1-simplified-memoriale.pdf",
-  "./scores/combined/misa-pastorella-set1-simplified-kyrie.pdf",
-  "./scores/alto/o-salutaris-hostia-alto.pdf",
-  "./scores/alto/gloria-missa-la-nina-maria-alto.pdf",
-  "./scores/alto/amen-world-youth-day-1995-alto.pdf",
-  "./scores/alto/krus-san-kaligtasan-alto.pdf",
-  "./scores/alto/pas-anon-an-mga-krus-mo-alto.pdf",
-  "./scores/bass/o-salutaris-hostia-bass.pdf",
-  "./scores/bass/pas-anon-an-mga-krus-mo-bass.pdf",
-  "./scores/bass/amen-world-youth-day-1995-bass.pdf",
-  "./scores/bass/gloria-missa-la-nina-maria-bass.pdf",
-  "./scores/bass/krus-san-kaligtasan-bass.pdf",
-  "./scores/soprano/krus-san-kaligtasan-soprano.pdf",
-  "./scores/soprano/gloria-missa-la-nina-maria-soprano.pdf",
-  "./scores/soprano/amen-world-youth-day-1995-soprano.pdf",
-  "./scores/soprano/pas-anon-an-mga-krus-mo-soprano.pdf",
-  "./scores/soprano/o-salutaris-hostia-soprano.pdf",
-  "./scores/tenor/amen-world-youth-day-1995-tenor.pdf",
-  "./scores/tenor/o-salutaris-hostia-tenor.pdf",
-  "./scores/tenor/gloria-missa-la-nina-maria-tenor.pdf",
-  "./scores/tenor/pas-anon-an-mga-krus-mo-tenor.pdf",
-  "./scores/tenor/krus-san-kaligtasan-tenor.pdf"
-];
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => {
-      // First install activates automatically; an update waits for user confirmation.
-      if (!self.registration.active) return self.skipWaiting();
-    })
-  );
+/* MusiKaupod web version 2.4.0 */
+const APP='mk-app-88bc1110',SHEETS='mk-sheets',GUIDES='guides';
+const MUST=["./", "index.html", "data.js", "ordo.js", "mika.js", "brain.js", "app.js", "app.css", "icon.png", "manifest.webmanifest", "fonts/alegreya-latin-400-italic.woff2", "fonts/alegreya-latin-400-normal.woff2", "fonts/alegreya-latin-500-normal.woff2", "fonts/alegreya-latin-700-normal.woff2", "fonts/alegreya-latin-ext-400-italic.woff2", "fonts/alegreya-latin-ext-400-normal.woff2", "fonts/alegreya-latin-ext-500-normal.woff2", "fonts/alegreya-latin-ext-700-normal.woff2", "fonts/alegreya-sans-latin-400-normal.woff2", "fonts/alegreya-sans-latin-500-normal.woff2", "fonts/alegreya-sans-latin-700-normal.woff2", "fonts/alegreya-sans-latin-ext-400-normal.woff2", "fonts/alegreya-sans-latin-ext-500-normal.woff2", "fonts/alegreya-sans-latin-ext-700-normal.woff2"];
+const EXTRA=["pdf.min.js", "pdf.worker.min.js", "img/advent-chords_page-01.webp", "img/advent-chords_page-02.webp", "img/advent-chords_page-03.webp", "img/advent-chords_page-04.webp", "img/advent-chords_page-05.webp", "img/advent-chords_page-06.webp", "img/advent-chords_page-07.webp", "img/advent-chords_page-09.webp", "img/advent-chords_page-10.webp", "img/chords-pdf-reference_page-01.webp", "img/chords-pdf-reference_page-02.webp", "img/chords-pdf-reference_page-06.webp", "img/chords-pdf-reference_page-07.webp", "img/chords-pdf-reference_page-08.webp", "img/chords-pdf-reference_page-09.webp", "img/chords-pdf-reference_page-10.webp", "img/chords-pdf-reference_page-11.webp", "img/chords-pdf-reference_page-12.webp", "img/chords-pdf-reference_page-13.webp", "img/chords-pdf-reference_page-14.webp", "img/chords-pdf-reference_page-15.webp", "img/psalm-chords_page-01.webp", "img/psalm-chords_page-02.webp", "img/psalm-chords_page-03.webp", "img/psalm-chords_page-04.webp", "img/psalm-chords_page-05.webp", "img/psalm-chords_page-06.webp"];
+const fresh=u=>new Request(u,{cache:'reload'});
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  const c=await caches.open(APP);await c.addAll(MUST.map(fresh));
+  await Promise.all(EXTRA.map(u=>c.add(fresh(u)).catch(()=>{})));
+  if(!self.registration.active)await self.skipWaiting();
+})()));
+self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  for(const k of await caches.keys()){
+    if(k===APP||k===SHEETS||k===GUIDES)continue;
+    /* keep the recordings and music sheets that version 1 already saved on this phone */
+    if(k.startsWith('musikaupod-pwa'))try{const o=await caches.open(k),g=await caches.open(GUIDES),s=await caches.open(SHEETS);
+      for(const q of await o.keys()){const p=new URL(q.url).pathname,to=/\.(mp3|m4a)$/.test(p)?g:/\.pdf$/.test(p)?s:null;if(to&&!await to.match(q.url)){const r=await o.match(q);if(r)await to.put(q.url,r)}}}catch(_){}
+    if(/^(musikaupod-|mk-app-)/.test(k))await caches.delete(k)}
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',e=>{
+  const q=e.request,u=new URL(q.url),base=new URL('./',self.registration.scope).pathname;
+  if(q.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith(base))return;
+  const p=u.pathname.slice(base.length);
+  if(/^l\/|^version\.json$|^sw\.js$|\.apk$|\.(mp3|m4a)$/.test(p))return;
+  e.respondWith((async()=>{
+    const c=await caches.open(APP),hit=await c.match(q.mode==='navigate'?'./':q,{ignoreSearch:true});if(hit)return hit;
+    if(/\.pdf$/.test(p)){const s=await caches.open(SHEETS),h=await s.match(u.href);if(h)return h;const r=await fetch(u.href);if(r.status===200)try{await s.put(u.href,r.clone())}catch(_){}return r}
+    const r=await fetch(q);if(r.status===200&&/^img\//.test(p))c.put(q,r.clone()).catch(()=>{});return r;
+  })());
 });
-self.addEventListener("message", event => {
-  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
-});
-self.addEventListener("activate", event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
-self.addEventListener("fetch", event => { if (event.request.method !== "GET") return; event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => { if (response && response.ok && new URL(event.request.url).origin === self.location.origin) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)); } return response; }).catch(() => caches.match("./index.html")))); });
