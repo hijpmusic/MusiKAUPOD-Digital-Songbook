@@ -1,12 +1,10 @@
 {
  "name": "MusiKaupod Digital Songbook",
- "version": "3.3.0",
+ "version": "3.3.1",
  "channel": "Stable",
  "release": "Mika\u2019s new skills",
  "list": [
-  "New animations everywhere. Turn them off in Settings anytime.",
-  "Press and hold a song for quick choices.",
-  "Swipe to open or close the player, and tap Undo after a mistake.",
-  "Our Facebook page and website are one tap away."
+  "Open music sheets straight from Practice.",
+  "The player has a Music sheet button, and the guide keeps playing while you read."
  ]
 }
