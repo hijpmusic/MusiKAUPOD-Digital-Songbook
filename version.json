@@ -1,10 +1,12 @@
 {
  "name": "MusiKaupod Digital Songbook",
- "version": "3.3.1",
+ "version": "4.0.0",
  "channel": "Stable",
  "release": "Mika\u2019s new skills",
  "list": [
-  "Open music sheets straight from Practice.",
-  "The player has a Music sheet button, and the guide keeps playing while you read."
+  "A fresh start: tell Mika your choir, and the app fits itself to you.",
+  "Today shows your next Mass and the new Announcement Board.",
+  "Visit Mika's Room: feed her, dress her up, and play four games.",
+  "Send feedback, open chords while you practice, and find everything in a tidier menu."
  ]
 }

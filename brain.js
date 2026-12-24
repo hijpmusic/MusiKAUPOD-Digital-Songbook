@@ -61,7 +61,7 @@ return function ask(q,pool){
     if(/\b(who are you|sino ka|sin o ka|your name)\b/.test(raw))return out('I’m Mika! I sing with the HIJP Music Ministry, and I know every song in this book.',[],[],'joy');
     if(/^(help|tulong|what can you do|how do i (use|search).*)$/.test(raw))return out('Try “Communion songs about love”, “Plan this Sunday”, “Songs like Dagos Kamo”, “Play Kyrie IV” or “What color is it on December 25?”',[],[['Show the tutorial','tourNow']]);
     /* pitch: "give me a G", "pitch F#" */
-    if(m=q.trim().match(/^(?:give me (?:an? )?|pitch (?:of )?|play (?:an? )?|note )([A-Ga-g])\s?(#|b|sharp|flat)?$/)){const k=m[1].toUpperCase(),d=/^(#|sharp)$/.test(m[2]||'')?1:m[2]?-1:0,v=60+(({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[k]+d+12)%12;return out(`Here’s your ${k}${d>0?'#':d<0?'b':''}.`,[],[[`Play ${k}${d>0?'#':d<0?'b':''}`,'tone',v],['Open the pitch pipe','pitch']],'sing')}
+    if(m=q.trim().match(/^(?:give me (?:an? )?|pitch (?:of )?|play (?:an? )?|note )([A-G])\s?(#|b|sharp|flat)?$/i)){const k=m[1].toUpperCase(),d=/^(#|sharp)$/.test(m[2]||'')?1:m[2]?-1:0,v=60+(({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[k]+d+12)%12;return out(`Here’s your ${k}${d>0?'#':d<0?'b':''}.`,[],[[`Play ${k}${d>0?'#':d<0?'b':''}`,'tone',v],['Open the pitch pipe','pitch']],'sing')}
     if(/\b(pitch ?pipe|tuner|starting note)\b/.test(raw))return out('Need a note? Here’s the pitch pipe.',[],[['Open the pitch pipe','pitch']],'sing');
     if(/\b(settings|dark mode|change (my )?(name|voice|part))\b/.test(raw))return out('You can change that in Settings.',[],[['Open settings','go','settings']]);
     if(/\b(back ?up|restore)\b/.test(raw))return out('Backups are in Settings.',[],[['Open settings','go','settings']]);
