@@ -1,17 +1,14 @@
 {
  "name": "MusiKaupod Digital Songbook",
- "version": "4.6.0",
+ "version": "4.8.0",
  "channel": "Stable",
  "release": "Mika\u2019s new skills",
  "list": [
-  "Mika has a new picture for every feast, solemnity and memorial on the Today page.",
-  "The whole Catholic Bible in English, without internet.",
-  "Catechism notes with Mika, with links to the full text on vatican.va.",
-  "Prayers, novenas, litanies and devotions. Admins can add more in any language.",
-  "A Mass schedule with times on the Announcement Board. Lineups join their Mass.",
-  "\u201cI can sing\u201d closes when the Mass starts.",
-  "Instrumentals for songs, with your own key and speed.",
-  "Piano and guitar chord diagrams on every chord sheet.",
-  "General Sets: song lists for a whole season."
+  "Monthly planner for admins: every Mass, with its lineup, psalm and who will serve.",
+  "History of every admin change, with undo.",
+  "Song checkup: which songs still need lyrics, chords, scores, guides or instrumentals.",
+  "Announcements can be scheduled to appear and disappear.",
+  "Photo to lyrics: take a photo or choose a picture, and the app reads the words, even offline.",
+  "The chord box starts with the lyrics. Type above a word, or tap a word to place a chord."
  ]
 }
