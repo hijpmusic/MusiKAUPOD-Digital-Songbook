@@ -1,13 +1,17 @@
 {
  "name": "MusiKaupod Digital Songbook",
- "version": "4.3.0",
+ "version": "4.6.0",
  "channel": "Stable",
  "release": "Mika\u2019s new skills",
  "list": [
-  "Mass slideshow: run the slides from a laptop, with controls for the operator.",
-  "Lineups can have the psalm response and its tone.",
-  "Slides offer the Nicene or Apostles\u2019 Creed, and an Announcements slide.",
-  "Mika can send you notifications on Android. Choose them in Settings.",
-  "Coming from version 3? The app starts fresh, and your saved lineups stay."
+  "Mika has a new picture for every feast, solemnity and memorial on the Today page.",
+  "The whole Catholic Bible in English, without internet.",
+  "Catechism notes with Mika, with links to the full text on vatican.va.",
+  "Prayers, novenas, litanies and devotions. Admins can add more in any language.",
+  "A Mass schedule with times on the Announcement Board. Lineups join their Mass.",
+  "\u201cI can sing\u201d closes when the Mass starts.",
+  "Instrumentals for songs, with your own key and speed.",
+  "Piano and guitar chord diagrams on every chord sheet.",
+  "General Sets: song lists for a whole season."
  ]
 }

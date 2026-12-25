@@ -191,12 +191,16 @@ function ordo(d){
   if(md==='11-02'){color='black';note='The choir wears black pauldrons at every Mass today.'}
   /* Misa de Gallo, December 16 to 24: votive Masses of Mary, in blue. Sundays of Advent and December 24 have other Masses too. */
   let masses=null;
-  if(md>='12-16'&&md<='12-24'){const n=d.getDate()-16,misa={mass:'am',title:`Misa de Gallo, ${DAYN[n]} Day`,rank:'Votive Mass of Mary',color:'blue/white',colorLabel:'Blue or white',gloria:dow?null:true,note:'Votive Mass of the Blessed Virgin Mary. '+(dow?title:'Uses the prayers and readings of the '+title)+'.'};
-    if(md==='12-24'||!dow){masses=[misa];if(!dow)masses.push({mass:'day',title,rank,color,colorLabel:COLORS[color],gloria,note:''});
-      if(md==='12-24')masses.push({mass:'mid',title:'Christmas Mass at Midnight',rank:'Solemnity',season:'Christmas',color:'white',colorLabel:'White',gloria:true,note:'The Nativity of the Lord.'})}
-    else{title=misa.title;rank=misa.rank;color=misa.color;gloria=null;note=misa.note+(note?' '+note+'.':'')}}
+  if(md>='12-15'&&md<='12-24'){const n=d.getDate()-16,own={title,rank,color,colorLabel:COLORS[color],gloria,note:''},misa={mass:'am',title:`Misa de Gallo, ${DAYN[n]} Day`,rank:'Votive Mass of Mary',color:'blue/white',colorLabel:'Blue or white',gloria:dow?null:true,note:'Votive Mass of the Blessed Virgin Mary. '+(dow?title:'Uses the prayers and readings of the '+title)+'.'};
+    /* opt: a Mass people can choose in the lineup and event creator, but that is not shown on its own */
+    masses=n>=0?[misa]:[];masses.push(Object.assign({mass:'day'},dow?{opt:1}:{},own));
+    if(md<'12-24')masses.push({mass:'sg',opt:1,title:`Simbang Gabi, ${DAYN[n+1]} Evening`,rank:'Votive Mass of Mary',color:'blue/white',colorLabel:'Blue or white',gloria:dow?null:true,note:'Evening Mass of the nine days before Christmas, December 15 to 23.'});
+    if(md==='12-24')masses.push({mass:'mid',title:'Christmas Mass at Midnight',rank:'Solemnity',season:'Christmas',color:'white',colorLabel:'White',gloria:true,note:'The Nativity of the Lord.'});
+    else if(dow&&n>=0){title=misa.title;rank=misa.rank;color=misa.color;gloria=null;note=misa.note+(note?' '+note+'.':'')}}
   /* Masses of Mary are white or blue, as the priest chooses. Gold stays for Peñafrancia. */
   if((color==='white'||color==='blue')&&/Mary|Our Lady|Immaculate|Assumption|Visitation/.test(title)&&!/Joseph|Magdalene|Vianney|Joachim|Martha|Holy Family/.test(title)){color='white/blue';if(!/White or blue/.test(note))note=(note?note.replace(/([^.])$/,'$1.')+' ':'')+'White or blue, as the priest chooses.'}
+  if(md==='12-31')masses=[{mass:'day',title,rank,color,colorLabel:COLORS[color],gloria,note},{mass:'mid',title:'Mary, the Holy Mother of God, Midnight Mass',rank:'Solemnity',season:'Christmas',color:'white/blue',colorLabel:'White or blue',gloria:true,note:'White or blue, as the priest chooses.'}];
+  if(md==='01-01')masses=[{mass:'day',title:title+', Morning Mass',rank,color,colorLabel:'White or blue',gloria,note}];
   return{masses,date:d,key:k,title,rank,season,color,colorLabel:color==='violet/black'?'Violet, then black':color==='white/gold'?'White, then gold':color==='white/blue'?'White or blue':color==='blue/white'?'Blue or white':COLORS[color],note,gloria,alleluia};
 }
 window.Ordo={ordo,key,add,diff,today(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);return D(...p)},parse(s){const p=s.split('-').map(Number);return D(...p)}};
